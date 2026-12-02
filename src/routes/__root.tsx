@@ -81,15 +81,17 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
     meta: [
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1" },
-      { title: "Maître — AI Restaurant Finder" },
+      { title: "The Waiter's Guide — AI Restaurant Finder" },
       {
         name: "description",
-        content: "Ask your pixel-art waiter to find the ideal restaurant for your city, craving, and occasion.",
+        content:
+          "Ask your pixel-art waiter to find the ideal restaurant for your city, craving, and occasion.",
       },
-      { property: "og:title", content: "Maître — AI Restaurant Finder" },
+      { property: "og:title", content: "The Waiter's Guide — AI Restaurant Finder" },
       {
         property: "og:description",
-        content: "Ask your pixel-art waiter to find the ideal restaurant for your city, craving, and occasion.",
+        content:
+          "Ask your pixel-art waiter to find the ideal restaurant for your city, craving, and occasion.",
       },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
@@ -99,7 +101,7 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       { rel: "preconnect", href: "https://fonts.gstatic.com", crossOrigin: "anonymous" },
       {
         rel: "stylesheet",
-        href: "https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400..700;1,9..40,400..600&family=Fraunces:opsz,wght@9..144,500..700&display=swap",
+        href: "https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400..700;1,9..40,400..600&family=Press+Start+2P&display=swap",
       },
       {
         rel: "stylesheet",

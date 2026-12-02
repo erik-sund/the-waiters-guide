@@ -3,6 +3,7 @@ import { useServerFn } from "@tanstack/react-start";
 import { useState, type FormEvent } from "react";
 import restaurantBg from "@/assets/restaurant-bg.jpg";
 import pixelWaiter from "@/assets/pixel-waiter.png";
+import { TypewriterText } from "@/components/typewriter-text";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
@@ -19,15 +20,17 @@ import { findRestaurant } from "@/lib/restaurant.functions";
 export const Route = createFileRoute("/")({
   head: () => ({
     meta: [
-      { title: "Maître — AI Restaurant Finder" },
+      { title: "The Waiter's Guide — AI Restaurant Finder" },
       {
         name: "description",
-        content: "Tell our pixel-art waiter your city, cuisine, and preferences to discover the ideal restaurant.",
+        content:
+          "Tell our pixel-art waiter your city, cuisine, and preferences to discover the ideal restaurant.",
       },
-      { property: "og:title", content: "Maître — AI Restaurant Finder" },
+      { property: "og:title", content: "The Waiter's Guide — AI Restaurant Finder" },
       {
         property: "og:description",
-        content: "Tell our pixel-art waiter your city, cuisine, and preferences to discover the ideal restaurant.",
+        content:
+          "Tell our pixel-art waiter your city, cuisine, and preferences to discover the ideal restaurant.",
       },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
@@ -70,7 +73,7 @@ function Index() {
   }
 
   return (
-    <main className="relative flex min-h-screen w-full items-center justify-center overflow-x-hidden px-4 py-8 sm:px-8 lg:px-12">
+    <main className="relative flex min-h-screen w-full items-center justify-center overflow-x-hidden px-4 py-8 text-foreground sm:px-8 lg:px-12">
       <div aria-hidden="true" className="pointer-events-none fixed inset-0 -z-10 overflow-hidden">
         <img
           src={restaurantBg}
@@ -80,141 +83,173 @@ function Index() {
         <div className="bistro-scrim absolute inset-0" />
       </div>
 
-      <div className="mx-auto grid w-full max-w-5xl grid-cols-1 items-center gap-8 lg:grid-cols-12 lg:gap-10">
-        <div className="flex flex-col items-center justify-end lg:col-span-5">
-          <img
-            src={pixelWaiter}
-            alt="Pixel-art waiter facing you, ready to take your restaurant preferences"
-            className="pixel-art w-56 max-w-full select-none sm:w-64 lg:w-80"
-          />
-        </div>
+      <div className="mx-auto w-full max-w-5xl">
+        <h1 className="mb-10 text-center font-display text-2xl leading-relaxed tracking-wide text-foreground sm:text-3xl lg:text-4xl">
+          the waiter's guide
+        </h1>
 
-        <section className="bistro-panel w-full rounded-2xl border border-border/70 p-6 sm:p-8 lg:col-span-7">
-          <header className="mb-6">
-            <h1 className="font-display text-3xl font-semibold tracking-tight text-card-foreground sm:text-4xl">
-              Maître
-            </h1>
-            <p className="mt-1 text-sm text-muted-foreground">
-              Tell me what you are in the mood for and I will find the perfect table.
-            </p>
-          </header>
+        <div className="grid w-full grid-cols-1 items-center gap-8 lg:grid-cols-12 lg:gap-12">
+          <div className="flex flex-col items-center justify-end lg:col-span-5">
+            <img
+              src={pixelWaiter}
+              alt="Pixel-art waiter facing you, ready to take your restaurant preferences"
+              className="pixel-art w-56 max-w-full select-none sm:w-64 lg:w-80"
+            />
+          </div>
 
-          <form onSubmit={handleSubmit} className="space-y-5" noValidate>
-            <div className="space-y-1.5">
-              <Label htmlFor="city-input" className="text-sm font-medium text-card-foreground">
-                enter a city or region:
-              </Label>
-              <Input
-                id="city-input"
-                type="text"
-                value={city}
-                onChange={(e) => setCity(e.target.value)}
-                maxLength={MAX_CITY_LENGTH}
-                placeholder="e.g. Lisbon, Kyoto, Brooklyn..."
-                className="h-9 bg-card text-card-foreground"
-                required
-              />
-            </div>
+          <section
+            className="w-full text-foreground lg:col-span-7"
+            aria-label="Restaurant preferences"
+          >
+            <form onSubmit={handleSubmit} className="space-y-6" noValidate>
+              <div className="space-y-2">
+                <Label
+                  htmlFor="city-input"
+                  className="min-h-5 font-display text-[10px] leading-relaxed tracking-wide text-foreground"
+                >
+                  <TypewriterText text="enter a city or region:" delay={150} />
+                </Label>
+                <Input
+                  id="city-input"
+                  type="text"
+                  value={city}
+                  onChange={(e) => setCity(e.target.value)}
+                  maxLength={MAX_CITY_LENGTH}
+                  placeholder="e.g. Lisbon, Kyoto, Brooklyn..."
+                  className="h-10 rounded-none border-foreground/60 bg-background/25 text-foreground shadow-none backdrop-blur-sm placeholder:text-foreground/45 focus-visible:ring-foreground"
+                  required
+                />
+              </div>
 
-            <div className="space-y-1.5">
-              <Label htmlFor="type-input" className="text-sm font-medium text-card-foreground">
-                type of restaurant:
-              </Label>
-              <Input
-                id="type-input"
-                type="text"
-                value={restaurantType}
-                onChange={(e) => setRestaurantType(e.target.value)}
-                maxLength={MAX_TYPE_LENGTH}
-                placeholder="e.g. cozy Italian trattoria, omakase, tapas bar..."
-                className="h-9 bg-card text-card-foreground"
-                required
-              />
-            </div>
+              <div className="space-y-2">
+                <Label
+                  htmlFor="type-input"
+                  className="min-h-5 font-display text-[10px] leading-relaxed tracking-wide text-foreground"
+                >
+                  <TypewriterText text="type of restaurant:" delay={400} />
+                </Label>
+                <Input
+                  id="type-input"
+                  type="text"
+                  value={restaurantType}
+                  onChange={(e) => setRestaurantType(e.target.value)}
+                  maxLength={MAX_TYPE_LENGTH}
+                  placeholder="e.g. cozy Italian trattoria, omakase, tapas bar..."
+                  className="h-10 rounded-none border-foreground/60 bg-background/25 text-foreground shadow-none backdrop-blur-sm placeholder:text-foreground/45 focus-visible:ring-foreground"
+                  required
+                />
+              </div>
 
-            <div className="space-y-1.5">
-              <Label htmlFor="requirements-input" className="text-sm font-medium text-card-foreground">
-                other requirements:
-              </Label>
-              <Textarea
-                id="requirements-input"
-                value={otherRequirements}
-                onChange={(e) => setOtherRequirements(e.target.value)}
-                maxLength={MAX_REQUIREMENTS_LENGTH}
-                rows={5}
-                placeholder="Budget, dietary preferences, outdoor seating, romantic lighting, kid-friendly..."
-                className="min-h-32 resize-y bg-card text-card-foreground"
-              />
-            </div>
+              <div className="space-y-2">
+                <Label
+                  htmlFor="requirements-input"
+                  className="min-h-5 font-display text-[10px] leading-relaxed tracking-wide text-foreground"
+                >
+                  <TypewriterText text="other requirements:" delay={650} />
+                </Label>
+                <Textarea
+                  id="requirements-input"
+                  value={otherRequirements}
+                  onChange={(e) => setOtherRequirements(e.target.value)}
+                  maxLength={MAX_REQUIREMENTS_LENGTH}
+                  rows={5}
+                  placeholder="Budget, dietary preferences, outdoor seating, romantic lighting, kid-friendly..."
+                  className="min-h-32 resize-y rounded-none border-foreground/60 bg-background/25 text-foreground shadow-none backdrop-blur-sm placeholder:text-foreground/45 focus-visible:ring-foreground"
+                />
+              </div>
 
-            {validationError && (
-              <p role="alert" className="text-sm font-medium text-destructive">
-                {validationError}
-              </p>
-            )}
-
-            <Button type="submit" disabled={isSearching} className="w-full sm:w-auto">
-              {isSearching ? "Finding your match..." : "Find my restaurant"}
-            </Button>
-          </form>
-
-          {result && (
-            <div className="mt-6 border-t border-border pt-5" aria-live="polite">
-              {result.status === "needs_api_key" && (
-                <div className="rounded-lg border border-accent/60 bg-secondary/70 p-4 text-sm text-secondary-foreground">
-                  <p className="font-medium">OpenAI API key needed</p>
-                  <p className="mt-1 text-muted-foreground">{result.message}</p>
-                </div>
-              )}
-
-              {result.status === "error" && (
-                <p role="alert" className="rounded-lg border border-destructive/30 bg-destructive/10 p-4 text-sm text-destructive">
-                  {result.message}
+              {validationError && (
+                <p role="alert" className="text-sm font-medium text-foreground">
+                  <TypewriterText text={validationError} speed={20} />
                 </p>
               )}
 
-              {result.status === "ok" && (
-                <div className="space-y-4">
-                  <p className="font-display text-base italic text-card-foreground">
-                    “{result.waiterNote}”
+              <Button
+                type="submit"
+                variant="outline"
+                disabled={isSearching}
+                className="h-11 w-full rounded-none border-foreground/70 bg-transparent font-display text-[10px] tracking-wide text-foreground shadow-none hover:bg-foreground/10 hover:text-foreground sm:w-auto"
+              >
+                <TypewriterText
+                  text={isSearching ? "Finding your match..." : "Find my restaurant"}
+                  delay={900}
+                  speed={38}
+                />
+              </Button>
+            </form>
+
+            {result && (
+              <div className="mt-8 border-t border-foreground/50 pt-6" aria-live="polite">
+                {result.status === "needs_api_key" && (
+                  <div className="border border-foreground/50 bg-background/25 p-4 text-sm text-foreground backdrop-blur-sm">
+                    <p className="font-display text-[10px] leading-relaxed">
+                      <TypewriterText text="OpenAI API key needed" speed={24} />
+                    </p>
+                    <p className="mt-3 text-foreground">
+                      <TypewriterText text={result.message} speed={12} />
+                    </p>
+                  </div>
+                )}
+
+                {result.status === "error" && (
+                  <p
+                    role="alert"
+                    className="border border-foreground/50 bg-background/25 p-4 text-sm text-foreground backdrop-blur-sm"
+                  >
+                    <TypewriterText text={result.message} speed={16} />
                   </p>
-                  <ol className="space-y-3">
-                    {result.recommendations.map((place, index) => (
-                      <li
-                        key={`${place.name}-${index}`}
-                        className="rounded-xl border border-border bg-secondary/50 p-4"
-                      >
-                        <div className="flex flex-wrap items-baseline justify-between gap-2">
-                          <h2 className="font-display text-lg font-semibold text-card-foreground">
-                            {index + 1}. {place.name}
-                          </h2>
-                          {place.priceRange && (
-                            <span className="text-xs font-medium text-muted-foreground">
-                              {place.priceRange}
-                            </span>
+                )}
+
+                {result.status === "ok" && (
+                  <div className="space-y-5">
+                    <p className="text-base italic text-foreground">
+                      <TypewriterText text={`“${result.waiterNote}”`} speed={16} />
+                    </p>
+                    <ol className="space-y-4">
+                      {result.recommendations.map((place, index) => (
+                        <li
+                          key={`${place.name}-${index}`}
+                          className="border border-foreground/40 bg-background/25 p-4 backdrop-blur-sm"
+                        >
+                          <div className="flex flex-wrap items-baseline justify-between gap-2">
+                            <h2 className="font-display text-xs leading-relaxed text-foreground">
+                              <TypewriterText text={`${index + 1}. ${place.name}`} speed={22} />
+                            </h2>
+                            {place.priceRange && (
+                              <span className="text-xs font-medium text-foreground">
+                                <TypewriterText text={place.priceRange} speed={22} />
+                              </span>
+                            )}
+                          </div>
+                          {(place.cuisine || place.neighborhood) && (
+                            <p className="mt-2 text-xs font-medium text-foreground">
+                              <TypewriterText
+                                text={[place.cuisine, place.neighborhood]
+                                  .filter(Boolean)
+                                  .join(" · ")}
+                                speed={16}
+                              />
+                            </p>
                           )}
-                        </div>
-                        {(place.cuisine || place.neighborhood) && (
-                          <p className="mt-0.5 text-xs font-medium text-muted-foreground">
-                            {[place.cuisine, place.neighborhood].filter(Boolean).join(" · ")}
-                          </p>
-                        )}
-                        {place.matchReason && (
-                          <p className="mt-2 text-sm text-card-foreground">{place.matchReason}</p>
-                        )}
-                        {place.mustTry && (
-                          <p className="mt-1.5 text-xs text-muted-foreground">
-                            Must try: <span className="font-medium text-card-foreground">{place.mustTry}</span>
-                          </p>
-                        )}
-                      </li>
-                    ))}
-                  </ol>
-                </div>
-              )}
-            </div>
-          )}
-        </section>
+                          {place.matchReason && (
+                            <p className="mt-3 text-sm text-foreground">
+                              <TypewriterText text={place.matchReason} speed={10} />
+                            </p>
+                          )}
+                          {place.mustTry && (
+                            <p className="mt-2 text-xs text-foreground">
+                              <TypewriterText text={`Must try: ${place.mustTry}`} speed={14} />
+                            </p>
+                          )}
+                        </li>
+                      ))}
+                    </ol>
+                  </div>
+                )}
+              </div>
+            )}
+          </section>
+        </div>
       </div>
     </main>
   );
