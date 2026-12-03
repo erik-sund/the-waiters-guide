@@ -1,3 +1,4 @@
+
 export interface RestaurantSearchInput {
   city: string;
   restaurantType: string;
@@ -11,6 +12,8 @@ export interface RestaurantRecommendation {
   priceRange: string;
   matchReason: string;
   mustTry: string;
+  googleRating: number | null;
+  googleReviewCount: number | null;
 }
 
 export type RestaurantSearchResult =
@@ -57,33 +60,58 @@ export function parseRecommendationsJson(
   try {
     const parsed: unknown = JSON.parse(content);
     if (!parsed || typeof parsed !== "object") return null;
+
     const record = parsed as Record<string, unknown>;
     const rawList = record["recommendations"];
-    if (!Array.isArray(rawList) || rawList.length === 0) return null;
 
-    const recommendations: RestaurantRecommendation[] = [];
-    for (const item of rawList) {
-      if (!item || typeof item !== "object") continue;
-      const entry = item as Record<string, unknown>;
-      const name = typeof entry["name"] === "string" ? entry["name"].trim() : "";
-      if (!name) continue;
-      recommendations.push({
-        name,
-        neighborhood: typeof entry["neighborhood"] === "string" ? entry["neighborhood"].trim() : "",
-        cuisine: typeof entry["cuisine"] === "string" ? entry["cuisine"].trim() : "",
-        priceRange: typeof entry["priceRange"] === "string" ? entry["priceRange"].trim() : "",
-        matchReason: typeof entry["matchReason"] === "string" ? entry["matchReason"].trim() : "",
-        mustTry: typeof entry["mustTry"] === "string" ? entry["mustTry"].trim() : "",
-      });
+    if (!Array.isArray(rawList)) return null;
+
+    // No suitable restaurant found.
+    if (rawList.length === 0) {
+      return {
+        waiterNote:
+          typeof record["waiterNote"] === "string"
+            ? record["waiterNote"].trim()
+            : "No suitable restaurant was found.",
+        recommendations: [],
+      };
     }
 
-    if (recommendations.length === 0) return null;
+    // Only accept the first restaurant.
+    const entry = rawList[0];
+    if (!entry || typeof entry !== "object") return null;
+
+    const item = entry as Record<string, unknown>;
+    const name = typeof item["name"] === "string" ? item["name"].trim() : "";
+
+    if (!name) return null;
+
+    const rating = item["googleRating"];
+    const reviewCount = item["googleReviewCount"];
+
+    const recommendation: RestaurantRecommendation = {
+      name,
+      neighborhood:
+        typeof item["neighborhood"] === "string" ? item["neighborhood"].trim() : "",
+      cuisine: typeof item["cuisine"] === "string" ? item["cuisine"].trim() : "",
+      priceRange:
+        typeof item["priceRange"] === "string" ? item["priceRange"].trim() : "",
+      matchReason:
+        typeof item["matchReason"] === "string" ? item["matchReason"].trim() : "",
+      mustTry: typeof item["mustTry"] === "string" ? item["mustTry"].trim() : "",
+      googleRating: typeof rating === "number" ? rating : null,
+      googleReviewCount: typeof reviewCount === "number" ? reviewCount : null,
+    };
+
     const waiterNote =
       typeof record["waiterNote"] === "string" && record["waiterNote"].trim()
         ? record["waiterNote"].trim()
-        : "Here are my finest recommendations for you.";
+        : "Here is the best match for your requirements.";
 
-    return { waiterNote, recommendations };
+    return {
+      waiterNote,
+      recommendations: [recommendation],
+    };
   } catch {
     return null;
   }
