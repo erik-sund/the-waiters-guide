@@ -85,7 +85,7 @@ function Index() {
 
       <div className="mx-auto w-full max-w-5xl">
         <h1 className="mb-10 text-center font-display text-2xl leading-relaxed tracking-wide text-foreground sm:text-3xl lg:text-4xl">
-          the waiter's guide
+          the waiters' guide
         </h1>
 
         <div className="grid w-full grid-cols-1 items-center gap-8 lg:grid-cols-12 lg:gap-12">
