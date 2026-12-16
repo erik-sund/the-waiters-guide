@@ -72,8 +72,14 @@ describe("parseRecommendationsJson", () => {
     expect(parsed?.recommendations[0]?.name).toBe("Cervejaria Ramiro");
   });
 
-  it("returns null for malformed JSON or empty recommendations", () => {
+  it("returns null for malformed JSON", () => {
     expect(parseRecommendationsJson("not json")).toBeNull();
-    expect(parseRecommendationsJson(JSON.stringify({ recommendations: [] }))).toBeNull();
+  });
+
+  it("falls back to a note with no recommendations when the list is empty", () => {
+    const parsed = parseRecommendationsJson(JSON.stringify({ recommendations: [] }));
+
+    expect(parsed?.recommendations).toEqual([]);
+    expect(parsed?.waiterNote).toBe("No suitable restaurant was found.");
   });
 });

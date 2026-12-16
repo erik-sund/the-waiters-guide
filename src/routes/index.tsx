@@ -1,10 +1,19 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { useServerFn } from "@tanstack/react-start";
 import { useState, type FormEvent } from "react";
+import { Info } from "lucide-react";
 import restaurantBg from "@/assets/restaurant-bg.jpg";
 import pixelWaiter from "@/assets/pixel-waiter.png";
 import { TypewriterText } from "@/components/typewriter-text";
 import { Button } from "@/components/ui/button";
+import {
+  Dialog,
+  DialogContent,
+  DialogDescription,
+  DialogHeader,
+  DialogTitle,
+  DialogTrigger,
+} from "@/components/ui/dialog";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Textarea } from "@/components/ui/textarea";
@@ -39,7 +48,7 @@ export const Route = createFileRoute("/")({
   component: Index,
 });
 
-function Index() {
+export function Index() {
   const [city, setCity] = useState("");
   const [restaurantType, setRestaurantType] = useState("");
   const [otherRequirements, setOtherRequirements] = useState("");
@@ -84,9 +93,38 @@ function Index() {
       </div>
 
       <div className="mx-auto w-full max-w-5xl">
-        <h1 className="mb-10 text-center font-display text-2xl leading-relaxed tracking-wide text-foreground sm:text-3xl lg:text-4xl">
-          the waiter's guide
-        </h1>
+        <div className="mb-10 flex flex-wrap items-center justify-center gap-x-3 gap-y-2">
+          <h1 className="text-center font-display text-2xl leading-relaxed tracking-wide text-foreground sm:text-3xl lg:text-4xl">
+            the waiter's guide
+          </h1>
+
+          <Dialog>
+            <DialogTrigger asChild>
+              <button
+                type="button"
+                aria-label="About the waiter's guide"
+                className="inline-flex items-center justify-center rounded-full p-1 text-foreground transition-opacity hover:opacity-75 focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-foreground"
+              >
+                <Info className="h-5 w-5 sm:h-6 sm:w-6 lg:h-7 lg:w-7" aria-hidden="true" />
+              </button>
+            </DialogTrigger>
+
+            <DialogContent className="max-w-md rounded-none border border-foreground/50 bg-background/85 p-6 text-foreground backdrop-blur-md sm:rounded-none">
+              <DialogHeader>
+                <DialogTitle className="font-display text-[10px] leading-relaxed tracking-wide text-foreground">
+                  the waiter's guide
+                </DialogTitle>
+              </DialogHeader>
+              <DialogDescription className="text-sm leading-relaxed text-foreground">
+                <TypewriterText
+                  text="the waiter's guide is an AI restaurant finder based on your criterias. It uses Google Gemini API and Google reviews to find the most optimal choice for you."
+                  delay={150}
+                  speed={14}
+                />
+              </DialogDescription>
+            </DialogContent>
+          </Dialog>
+        </div>
 
         <div className="grid w-full grid-cols-1 items-center gap-8 lg:grid-cols-12 lg:gap-12">
           <div className="flex flex-col items-center justify-end lg:col-span-5">
