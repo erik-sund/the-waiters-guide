@@ -130,23 +130,16 @@ export function Index() {
         </div>
 
         <div className="grid w-full grid-cols-1 items-center gap-8 lg:grid-cols-12 lg:gap-12">
-          <div className="flex flex-col items-center justify-end lg:col-span-5">
+          <div className="flex flex-col items-center justify-end lg:col-span-5 lg:col-start-1 lg:row-start-1">
             <img
               src={pixelWaiter}
               alt="Pixel-art waiter facing you, ready to take your restaurant preferences"
               className="pixel-art w-56 max-w-full select-none sm:w-64 lg:w-80"
             />
-
-            {topPick && (
-              <ReviewStats
-                googleRating={topPick.googleRating}
-                googleReviewCount={topPick.googleReviewCount}
-              />
-            )}
           </div>
 
           <section
-            className="w-full text-foreground lg:col-span-7"
+            className="w-full text-foreground lg:col-span-7 lg:col-start-6 lg:row-start-1"
             aria-label="Restaurant preferences"
           >
             <form onSubmit={handleSubmit} className="space-y-6" noValidate>
@@ -225,78 +218,87 @@ export function Index() {
                 />
               </Button>
             </form>
+          </section>
 
-            {result && (
-              <div className="mt-8 border-t border-foreground/50 pt-6" aria-live="polite">
-                {result.status === "needs_api_key" && (
-                  <div className="border border-foreground/50 bg-background/25 p-4 text-sm text-foreground backdrop-blur-sm">
-                    <p className="font-display text-[10px] leading-relaxed">
-                      <TypewriterText text="OpenAI API key needed" speed={24} />
-                    </p>
-                    <p className="mt-3 text-foreground">
-                      <TypewriterText text={result.message} speed={12} />
-                    </p>
-                  </div>
-                )}
+          {result && (
+            <div
+              className="w-full border-t border-foreground/50 pt-6 lg:col-span-7 lg:col-start-6 lg:row-start-2"
+              aria-live="polite"
+            >
+              {result.status === "needs_api_key" && (
+                <div className="border border-foreground/50 bg-background/25 p-4 text-sm text-foreground backdrop-blur-sm">
+                  <p className="font-display text-[10px] leading-relaxed">
+                    <TypewriterText text="OpenAI API key needed" speed={24} />
+                  </p>
+                  <p className="mt-3 text-foreground">
+                    <TypewriterText text={result.message} speed={12} />
+                  </p>
+                </div>
+              )}
 
-                {result.status === "error" && (
-                  <p
-                    role="alert"
-                    className="border border-foreground/50 bg-background/25 p-4 text-sm text-foreground backdrop-blur-sm"
-                  >
-                    <TypewriterText text={result.message} speed={16} />
+              {result.status === "error" && (
+                <p
+                  role="alert"
+                  className="border border-foreground/50 bg-background/25 p-4 text-sm text-foreground backdrop-blur-sm"
+                >
+                  <TypewriterText text={result.message} speed={16} />
+                </p>
+              )}
+
+              {result.status === "ok" && (
+                <p className="text-base italic text-foreground">
+                  <TypewriterText text={`“${result.waiterNote}”`} speed={16} />
+                </p>
+              )}
+            </div>
+          )}
+
+          {topPick && (
+            <ol
+              className="w-full space-y-4 lg:col-span-7 lg:col-start-6 lg:row-start-3"
+              aria-live="polite"
+            >
+              <li className="border border-foreground/40 bg-background/25 p-4 backdrop-blur-sm">
+                <div className="flex flex-wrap items-baseline justify-between gap-2">
+                  <h2 className="font-display text-xs leading-relaxed text-foreground">
+                    <TypewriterText text={`1. ${topPick.name}`} speed={22} />
+                  </h2>
+                  {topPick.priceRange && (
+                    <span className="text-xs font-medium text-foreground">
+                      <TypewriterText text={topPick.priceRange} speed={22} />
+                    </span>
+                  )}
+                </div>
+                {(topPick.cuisine || topPick.neighborhood) && (
+                  <p className="mt-2 text-xs font-medium text-foreground">
+                    <TypewriterText
+                      text={[topPick.cuisine, topPick.neighborhood].filter(Boolean).join(" · ")}
+                      speed={16}
+                    />
                   </p>
                 )}
-
-                {result.status === "ok" && (
-                  <div className="space-y-5">
-                    <p className="text-base italic text-foreground">
-                      <TypewriterText text={`“${result.waiterNote}”`} speed={16} />
-                    </p>
-                    <ol className="space-y-4">
-                      {result.recommendations.map((place, index) => (
-                        <li
-                          key={`${place.name}-${index}`}
-                          className="border border-foreground/40 bg-background/25 p-4 backdrop-blur-sm"
-                        >
-                          <div className="flex flex-wrap items-baseline justify-between gap-2">
-                            <h2 className="font-display text-xs leading-relaxed text-foreground">
-                              <TypewriterText text={`${index + 1}. ${place.name}`} speed={22} />
-                            </h2>
-                            {place.priceRange && (
-                              <span className="text-xs font-medium text-foreground">
-                                <TypewriterText text={place.priceRange} speed={22} />
-                              </span>
-                            )}
-                          </div>
-                          {(place.cuisine || place.neighborhood) && (
-                            <p className="mt-2 text-xs font-medium text-foreground">
-                              <TypewriterText
-                                text={[place.cuisine, place.neighborhood]
-                                  .filter(Boolean)
-                                  .join(" · ")}
-                                speed={16}
-                              />
-                            </p>
-                          )}
-                          {place.matchReason && (
-                            <p className="mt-3 text-sm text-foreground">
-                              <TypewriterText text={place.matchReason} speed={10} />
-                            </p>
-                          )}
-                          {place.mustTry && (
-                            <p className="mt-2 text-xs text-foreground">
-                              <TypewriterText text={`Must try: ${place.mustTry}`} speed={14} />
-                            </p>
-                          )}
-                        </li>
-                      ))}
-                    </ol>
-                  </div>
+                {topPick.matchReason && (
+                  <p className="mt-3 text-sm text-foreground">
+                    <TypewriterText text={topPick.matchReason} speed={10} />
+                  </p>
                 )}
-              </div>
-            )}
-          </section>
+                {topPick.mustTry && (
+                  <p className="mt-2 text-xs text-foreground">
+                    <TypewriterText text={`Must try: ${topPick.mustTry}`} speed={14} />
+                  </p>
+                )}
+              </li>
+            </ol>
+          )}
+
+          {topPick && (
+            <div className="flex w-full justify-center lg:col-span-5 lg:col-start-1 lg:row-start-3 lg:translate-x-6 lg:justify-end">
+              <ReviewStats
+                googleRating={topPick.googleRating}
+                googleReviewCount={topPick.googleReviewCount}
+              />
+            </div>
+          )}
         </div>
       </div>
     </main>

@@ -16,7 +16,7 @@ export function ReviewStats({ googleRating, googleReviewCount }: ReviewStatsProp
       : `${googleReviewCount} ${googleReviewCount === 1 ? "review" : "reviews"}`;
 
   return (
-    <div className="mt-6 w-full max-w-xs border border-foreground/50 bg-background/25 p-4 backdrop-blur-sm">
+    <div className="w-full max-w-[11rem] border border-foreground/50 bg-background/25 p-3 backdrop-blur-sm">
       <p className="font-display text-[10px] leading-relaxed text-foreground">
         <TypewriterText text={level} speed={22} />
       </p>
@@ -28,7 +28,7 @@ export function ReviewStats({ googleRating, googleReviewCount }: ReviewStatsProp
         aria-valuemax={100}
         aria-valuenow={fillPercent}
         aria-valuetext={countLabel}
-        className="mt-3 h-4 w-full border-2 border-foreground/70 bg-background/50 p-[2px]"
+        className="mt-2 h-3 w-full border-2 border-foreground/70 bg-background/50 p-[2px]"
       >
         <div
           key={`${googleRating ?? "none"}-${googleReviewCount ?? "none"}`}
