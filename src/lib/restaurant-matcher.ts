@@ -1,4 +1,3 @@
-
 export interface RestaurantSearchInput {
   city: string;
   restaurantType: string;
@@ -91,13 +90,10 @@ export function parseRecommendationsJson(
 
     const recommendation: RestaurantRecommendation = {
       name,
-      neighborhood:
-        typeof item["neighborhood"] === "string" ? item["neighborhood"].trim() : "",
+      neighborhood: typeof item["neighborhood"] === "string" ? item["neighborhood"].trim() : "",
       cuisine: typeof item["cuisine"] === "string" ? item["cuisine"].trim() : "",
-      priceRange:
-        typeof item["priceRange"] === "string" ? item["priceRange"].trim() : "",
-      matchReason:
-        typeof item["matchReason"] === "string" ? item["matchReason"].trim() : "",
+      priceRange: typeof item["priceRange"] === "string" ? item["priceRange"].trim() : "",
+      matchReason: typeof item["matchReason"] === "string" ? item["matchReason"].trim() : "",
       mustTry: typeof item["mustTry"] === "string" ? item["mustTry"].trim() : "",
       googleRating: typeof rating === "number" ? rating : null,
       googleReviewCount: typeof reviewCount === "number" ? reviewCount : null,
@@ -115,4 +111,27 @@ export function parseRecommendationsJson(
   } catch {
     return null;
   }
+}
+
+export const MIN_REVIEWS_FOR_EMPTY_BAR = 1;
+export const MAX_REVIEWS_FOR_FULL_BAR = 3000;
+
+/**
+ * Maps a Google review count onto a 0-100% healthbar:
+ * 1 review is empty, 3000 or more reviews is full.
+ */
+export function reviewBarPercent(reviewCount: number | null): number {
+  if (reviewCount === null || reviewCount <= MIN_REVIEWS_FOR_EMPTY_BAR) {
+    return 0;
+  }
+
+  if (reviewCount >= MAX_REVIEWS_FOR_FULL_BAR) {
+    return 100;
+  }
+
+  const ratio =
+    (reviewCount - MIN_REVIEWS_FOR_EMPTY_BAR) /
+    (MAX_REVIEWS_FOR_FULL_BAR - MIN_REVIEWS_FOR_EMPTY_BAR);
+
+  return Math.round(ratio * 1000) / 10;
 }

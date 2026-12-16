@@ -4,6 +4,7 @@ import { useState, type FormEvent } from "react";
 import { Info } from "lucide-react";
 import restaurantBg from "@/assets/restaurant-bg.jpg";
 import pixelWaiter from "@/assets/pixel-waiter.png";
+import { ReviewStats } from "@/components/review-stats";
 import { TypewriterText } from "@/components/typewriter-text";
 import { Button } from "@/components/ui/button";
 import {
@@ -57,6 +58,8 @@ export function Index() {
   const [result, setResult] = useState<RestaurantSearchResult | null>(null);
 
   const runSearch = useServerFn(findRestaurant);
+
+  const topPick = result?.status === "ok" ? result.recommendations[0] : undefined;
 
   async function handleSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
@@ -133,6 +136,13 @@ export function Index() {
               alt="Pixel-art waiter facing you, ready to take your restaurant preferences"
               className="pixel-art w-56 max-w-full select-none sm:w-64 lg:w-80"
             />
+
+            {topPick && (
+              <ReviewStats
+                googleRating={topPick.googleRating}
+                googleReviewCount={topPick.googleReviewCount}
+              />
+            )}
           </div>
 
           <section

@@ -200,3 +200,23 @@
     animation: none;
   }
 }
+
+.healthbar-fill {
+  transform-origin: left center;
+  animation: healthbar-fill 0.7s ease-out;
+}
+
+@keyframes healthbar-fill {
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: scaleX(1);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .healthbar-fill {
+    animation: none;
+  }
+}
