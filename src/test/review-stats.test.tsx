@@ -1,7 +1,7 @@
-import { render, screen } from "@testing-library/react";
+import { fireEvent, render, screen, waitFor } from "@testing-library/react";
 import { describe, expect, it } from "vitest";
 
-import { ReviewStats } from "@/components/review-stats";
+import { REVIEW_STATS_HELP, ReviewStats } from "@/components/review-stats";
 import { Index } from "@/routes/index";
 
 describe("ReviewStats", () => {
@@ -29,6 +29,18 @@ describe("ReviewStats", () => {
 
     expect(screen.getByTestId("review-healthbar-fill")).toHaveStyle({ width: "0%" });
     expect(screen.getByText("1 review")).toBeInTheDocument();
+  });
+
+  it("explains the level and the healthbar when you hover the box", async () => {
+    render(<ReviewStats googleRating={3.4} googleReviewCount={1024} />);
+
+    expect(screen.queryByText(REVIEW_STATS_HELP)).not.toBeInTheDocument();
+
+    const box = screen.getByText("Lv. 3.4").closest("div");
+    expect(box).not.toBeNull();
+    fireEvent.pointerMove(box as HTMLElement, { pointerType: "mouse" });
+
+    await waitFor(() => expect(screen.getByText(REVIEW_STATS_HELP)).toBeInTheDocument());
   });
 });
 
