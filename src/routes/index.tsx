@@ -139,7 +139,7 @@ export function Index() {
             onClick={() => setIsBillMode((current) => !current)}
             className="h-10 rounded-none border-foreground/60 bg-background/20 px-5 font-display text-[10px] tracking-wide text-foreground shadow-none backdrop-blur-sm hover:bg-foreground/10 hover:text-foreground"
           >
-            {isBillMode ? "ENTER DEFAULT MODE" : "ENTER BILL MODE"}
+            {isBillMode ? "ENTER DEFAULT MODE" : "ENTER MENU MODE"}
           </Button>
         </nav>
 
