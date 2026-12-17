@@ -20,9 +20,12 @@ export function ReviewStats({ googleRating, googleReviewCount }: ReviewStatsProp
 
   const level = googleRating === null ? "Lvl. —" : `Lvl. ${googleRating.toFixed(1)}`;
   const countLabel =
-    googleReviewCount === null
-      ? "No reviews yet"
+  googleReviewCount === null
+    ? "No reviews yet"
+    : googleReviewCount >= 1000
+      ? "1000+ reviews"
       : `${googleReviewCount} ${googleReviewCount === 1 ? "review" : "reviews"}`;
+
 
   return (
     <TooltipProvider delayDuration={150}>
