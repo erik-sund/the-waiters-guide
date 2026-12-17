@@ -11,7 +11,7 @@ describe("Bill mode", () => {
     fireEvent.change(screen.getByRole("textbox", { name: "enter a city or region:" }), {
       target: { value: "Lisbon" },
     });
-    fireEvent.click(screen.getByRole("button", { name: "ENTER BILL MODE" }));
+    fireEvent.click(screen.getByRole("button", { name: "ENTER MENU MODE" }));
 
     expect(screen.getByTestId("bill-mode")).toBeInTheDocument();
     expect(screen.getByRole("textbox", { name: "enter a city or region:" })).toHaveValue("Lisbon");
