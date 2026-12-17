@@ -72,6 +72,14 @@
   --color-sidebar-ring: var(--sidebar-ring);
   --font-display: "Press Start 2P", monospace;
   --font-sans: "DM Sans", system-ui, -apple-system, sans-serif;
+  --font-hand: "Caveat", cursive;
+  --color-bill-cover: var(--bill-cover);
+  --color-bill-cover-edge: var(--bill-cover-edge);
+  --color-bill-paper: var(--bill-paper);
+  --color-bill-paper-back: var(--bill-paper-back);
+  --color-bill-ink: var(--bill-ink);
+  --color-bill-ink-muted: var(--bill-ink-muted);
+  --color-bill-stamp: var(--bill-stamp);
 }
 
 :root {
@@ -95,6 +103,27 @@
   --border: oklch(0.83 0.028 72);
   --input: oklch(0.82 0.028 72);
   --ring: oklch(0.64 0.125 68);
+  --bill-cover: oklch(0.265 0.055 28);
+  --bill-cover-edge: oklch(0.17 0.035 30);
+  --bill-paper: oklch(0.94 0.026 85);
+  --bill-paper-back: oklch(0.86 0.032 78);
+  --bill-ink: oklch(0.26 0.035 45);
+  --bill-ink-muted: oklch(0.43 0.035 48);
+  --bill-stamp: oklch(0.42 0.115 24);
+  --bill-stitch: oklch(0.64 0.07 55 / 42%);
+  --bill-cover-surface: linear-gradient(
+    115deg,
+    oklch(0.3 0.06 28),
+    var(--bill-cover) 48%,
+    oklch(0.22 0.045 26)
+  );
+  --bill-paper-texture: linear-gradient(
+    105deg,
+    oklch(1 0 0 / 12%),
+    oklch(0 0 0 / 0%) 38%,
+    oklch(0.35 0.03 45 / 3%)
+  );
+  --bill-shadow: 0 28px 60px -20px oklch(0.07 0.02 35 / 75%), 0 6px 14px oklch(0.08 0.02 35 / 35%);
   --bistro-scrim: linear-gradient(
     125deg,
     oklch(0.14 0.028 42 / 72%) 0%,
@@ -138,6 +167,13 @@
   --border: oklch(1 0 0 / 10%);
   --input: oklch(1 0 0 / 15%);
   --ring: oklch(0.551 0.027 264.364);
+  --bill-cover: oklch(0.265 0.055 28);
+  --bill-cover-edge: oklch(0.17 0.035 30);
+  --bill-paper: oklch(0.94 0.026 85);
+  --bill-paper-back: oklch(0.86 0.032 78);
+  --bill-ink: oklch(0.26 0.035 45);
+  --bill-ink-muted: oklch(0.43 0.035 48);
+  --bill-stamp: oklch(0.42 0.115 24);
   --chart-1: oklch(0.488 0.243 264.376);
   --chart-2: oklch(0.696 0.17 162.48);
   --chart-3: oklch(0.769 0.188 70.08);
@@ -218,5 +254,131 @@
 @media (prefers-reduced-motion: reduce) {
   .healthbar-fill {
     animation: none;
+  }
+}
+
+.bill-holder {
+  position: relative;
+  isolation: isolate;
+  border: 1px solid var(--bill-cover-edge);
+  border-radius: 1.25rem 1.25rem 1.75rem 1.75rem;
+  background: var(--bill-cover-surface);
+  box-shadow: var(--bill-shadow);
+}
+
+.bill-holder::before {
+  content: "";
+  position: absolute;
+  inset: 7px;
+  z-index: 20;
+  pointer-events: none;
+  border: 1px dashed var(--bill-stitch);
+  border-radius: 0.9rem 0.9rem 1.35rem 1.35rem;
+}
+
+.bill-spine {
+  display: none;
+}
+
+.bill-page {
+  position: relative;
+  min-width: 0;
+}
+
+.bill-page::before,
+.bill-page::after {
+  content: "";
+  position: absolute;
+  inset: 4px 2px -3px;
+  border: 1px solid var(--bill-cover-edge);
+  background: var(--bill-paper-back);
+  box-shadow: 0 3px 7px oklch(0.08 0.02 35 / 28%);
+}
+
+.bill-page::before {
+  transform: rotate(-0.8deg);
+}
+
+.bill-page::after {
+  inset: 2px 4px -1px;
+  transform: rotate(0.65deg);
+  background: var(--bill-paper);
+}
+
+.bill-page-left::before {
+  transform-origin: right center;
+}
+
+.bill-page-right::before {
+  transform-origin: left center;
+}
+
+.bill-paper {
+  border: 1px solid color-mix(in oklab, var(--bill-ink) 22%, transparent);
+  background-color: var(--bill-paper);
+  background-image: var(--bill-paper-texture);
+  box-shadow:
+    inset 0 0 28px oklch(0.45 0.04 60 / 8%),
+    0 2px 5px oklch(0.08 0.02 35 / 22%);
+}
+
+.bill-page-left .bill-paper {
+  transform: rotate(-0.2deg);
+  transform-origin: right center;
+}
+
+.bill-page-right .bill-paper {
+  transform: rotate(0.2deg);
+  transform-origin: left center;
+}
+
+.waiter-stamp {
+  transform: rotate(-4deg);
+  border: 3px double currentColor;
+  border-radius: 48% 52% 45% 55% / 8% 10% 9% 11%;
+  opacity: 0.82;
+  mix-blend-mode: multiply;
+}
+
+.waiter-stamp-image {
+  image-rendering: pixelated;
+  filter: grayscale(1) sepia(1) saturate(2.2) hue-rotate(320deg) contrast(1.2);
+  mix-blend-mode: multiply;
+}
+
+.bill-circle {
+  position: relative;
+  border: 2px solid currentColor;
+  border-radius: 46% 54% 48% 52% / 9% 11% 10% 12%;
+}
+
+.bill-circle::after {
+  content: "";
+  position: absolute;
+  inset: 2px -3px -2px 3px;
+  pointer-events: none;
+  border: 1px solid currentColor;
+  border-radius: 52% 48% 54% 46% / 11% 9% 12% 10%;
+  opacity: 0.25;
+}
+
+@media (min-width: 768px) {
+  .bill-spine {
+    display: block;
+    position: absolute;
+    top: 1rem;
+    bottom: 1rem;
+    left: 50%;
+    z-index: 20;
+    width: 1.25rem;
+    transform: translateX(-50%);
+    pointer-events: none;
+    background: linear-gradient(
+      90deg,
+      oklch(0 0 0 / 0%),
+      oklch(0.1 0.025 30 / 42%) 45%,
+      oklch(0.85 0.04 65 / 15%) 52%,
+      oklch(0 0 0 / 0%)
+    );
   }
 }
