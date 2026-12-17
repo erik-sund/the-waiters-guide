@@ -13,12 +13,12 @@ interface ReviewStatsProps {
 }
 
 export const REVIEW_STATS_HELP =
-  "The level (Lv.) shows how many Google review stars this restaurant has, and the healthbar indicates how many reviews has been left";
+  "The level (Lvl.) shows how many Google review stars this restaurant has, and the healthbar indicates how many reviews has been left";
 
 export function ReviewStats({ googleRating, googleReviewCount }: ReviewStatsProps) {
   const fillPercent = reviewBarPercent(googleReviewCount);
 
-  const level = googleRating === null ? "Lv. —" : `Lv. ${googleRating.toFixed(1)}`;
+  const level = googleRating === null ? "Lvl. —" : `Lvl. ${googleRating.toFixed(1)}`;
   const countLabel =
     googleReviewCount === null
       ? "No reviews yet"

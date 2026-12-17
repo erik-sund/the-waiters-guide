@@ -114,11 +114,11 @@ export function parseRecommendationsJson(
 }
 
 export const MIN_REVIEWS_FOR_EMPTY_BAR = 1;
-export const MAX_REVIEWS_FOR_FULL_BAR = 3000;
+export const MAX_REVIEWS_FOR_FULL_BAR = 1000;
 
 /**
  * Maps a Google review count onto a 0-100% healthbar:
- * 1 review is empty, 3000 or more reviews is full.
+ * 1 review is empty, 1000 or more reviews is full.
  */
 export function reviewBarPercent(reviewCount: number | null): number {
   if (reviewCount === null || reviewCount <= MIN_REVIEWS_FOR_EMPTY_BAR) {
